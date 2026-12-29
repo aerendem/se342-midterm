@@ -12,8 +12,8 @@ export async function veritabaniAc(klasor) {
 
   const { rows } = await db.query("SELECT to_regclass('kullanicilar') AS tablo");
   if (!rows[0].tablo) {
-    await db.exec(sqlOku('./schema.sql'));
-    await db.exec(sqlOku('./seed.sql'));
+    // Şema ve demo verisi birlikte kurulur; hata olursa ikisi de geri alınır.
+    await db.transaction((tx) => tx.exec(sqlOku('./schema.sql') + '\n' + sqlOku('./seed.sql')));
   }
   return db;
 }

@@ -1,6 +1,6 @@
 # SE342 Vize Projesi: Teknik Servis ve Tamir Takip Sistemi
 
-[**Jira’da teslimi aç (TSERV-27)**](https://aed-proje.atlassian.net/browse/TSERV-27) · [28 kaydı listele](https://aed-proje.atlassian.net/issues/?jql=project%20%3D%20TSERV%20ORDER%20BY%20key%20ASC)
+[**Jira’da teslimi aç (TSERV-27)**](https://aed-proje.atlassian.net/browse/TSERV-27) · [28 kaydı listele](https://aed-proje.atlassian.net/issues/?jql=project%20%3D%20TSERV%20AND%20labels%20%3D%20vize%20ORDER%20BY%20key%20ASC)
 
 ## Ekip
 

@@ -1,4 +1,4 @@
-Zaman: 2026-12-29T10:08:19Z
+Zaman: 2026-12-29T10:16:23Z
 Komut: npm test
 Node: v22.24.0
 
@@ -7,47 +7,51 @@ Node: v22.24.0
 > node --test --test-reporter=spec tests/mevcut.test.js tests/uyari.test.js
 
 [TC-01] Gerçekleşen: HTTP 302, durum=acik, cihaz=Tablet Lenovo Tab M10, geçmiş kaydı=1
-✔ TC-01 FR-01 Müşteri servis talebi açar (2319.674919ms)
+✔ TC-01 FR-01 Müşteri servis talebi açar (2145.194136ms)
 [TC-02] Gerçekleşen: HTTP 400, talep sayısı 5 -> 5
-✔ TC-02 FR-01 Boş arıza açıklaması reddedilir (43.348174ms)
+✔ TC-02 FR-01 Boş arıza açıklaması reddedilir (40.50918ms)
 [TC-03] Gerçekleşen: HTTP 302, durum=atandi, teknisyen=10000000-0000-4000-8000-000000000005, geçmiş=acik -> atandi
-✔ TC-03 FR-02 Görevli talebi teknisyene atar (51.663883ms)
+✔ TC-03 FR-02 Görevli talebi teknisyene atar (58.322783ms)
 [TC-04] Gerçekleşen: HTTP 400, durum=acik, teknisyen=null, geçmiş kaydı=1
-✔ TC-04 FR-02 Teknisyen olmayan kullanıcıya atama reddedilir (49.750792ms)
+✔ TC-04 FR-02 Teknisyen olmayan kullanıcıya atama reddedilir (70.067838ms)
 [TC-05] Gerçekleşen: HTTP 302, durum=inceleniyor, geçmiş=atandi -> inceleniyor
-✔ TC-05 FR-03 Atanmış teknisyen incelemeyi başlatır (38.678265ms)
+✔ TC-05 FR-03 Atanmış teknisyen incelemeyi başlatır (39.815835ms)
 [TC-06] Gerçekleşen: HTTP 400, durum=inceleniyor, teklif sayısı=0
-✔ TC-06 FR-03/FR-04 Atanmamış teknisyen teklif veremez (40.174987ms)
+✔ TC-06 FR-03/FR-04 Atanmamış teknisyen teklif veremez (41.761177ms)
 [TC-07] Gerçekleşen: tutar 0: HTTP 400, durum=inceleniyor, teklif sayısı=0
 [TC-07] Gerçekleşen: tutar 0.01: HTTP 302, durum=teklif_verildi, kayıtlı tutar=0.01
-✔ TC-07 FR-04 Teklif tutarı 0 reddedilir, 0.01 kabul edilir (49.95186ms)
+✔ TC-07 FR-04 Teklif tutarı 0 reddedilir, 0.01 kabul edilir (49.901673ms)
 [TC-08] Gerçekleşen: HTTP 400, durum=teklif_verildi, teklif sayısı=1, tutar=2750.00
-✔ TC-08 FR-04 Aynı talebe ikinci teklif reddedilir (51.553318ms)
+✔ TC-08 FR-04 Aynı talebe ikinci teklif reddedilir (35.898131ms)
 [TC-09] Gerçekleşen: HTTP 302, karar=ret, durum=reddedildi, kapanış tarihi=dolu
-✔ TC-09 FR-05 Müşteri teklifi reddeder, talep kapanır (59.040627ms)
+✔ TC-09 FR-05 Müşteri teklifi reddeder, talep kapanır (41.598619ms)
 [TC-10] Gerçekleşen: HTTP 400, karar=bekliyor, durum=teklif_verildi
-✔ TC-10 FR-06 Teklif kabul edilmeden onarım başlatılamaz (35.685171ms)
+✔ TC-10 FR-06 Teklif kabul edilmeden onarım başlatılamaz (34.661597ms)
 [TC-11] Gerçekleşen: kabul sonrası: karar=kabul, durum=teklif_verildi
 [TC-11] Gerçekleşen: son durum=tamamlandi, kapanış tarihi=dolu, geçmiş=acik > atandi > inceleniyor > teklif_verildi > onarimda > tamamlandi
-✔ TC-11 FR-01..FR-08 Talebin açılıştan tamamlanmaya uçtan uca akışı (61.785721ms)
+✔ TC-11 FR-01..FR-08 Talebin açılıştan tamamlanmaya uçtan uca akışı (59.486816ms)
 [TC-12] Gerçekleşen: HTTP 200, kayıt=6, sıra=acik > atandi > inceleniyor > teklif_verildi > onarimda > tamamlandi, sayfada sıralı=true
-✔ TC-12 FR-08 Talep 1 geçmişi kronolojik sırayla listelenir (36.020427ms)
+✔ TC-12 FR-08 Talep 1 geçmişi kronolojik sırayla listelenir (35.666698ms)
 [TC-13] Gerçekleşen: Ali açık talep=2, görevli ekranı: uyarı yok
-✔ TC-13 FR-09 2 açık talepte uyarı gösterilmez (2262.276169ms)
+✔ TC-13 FR-09 2 açık talepte uyarı gösterilmez (2170.750182ms)
 [TC-14] Gerçekleşen: Ali açık talep=3, görevli ekranı: Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).
-✔ TC-14 FR-09/FR-10 3. açık talepte uyarı gösterilir (72.175662ms)
+✔ TC-14 FR-09/FR-10 3. açık talepte uyarı gösterilir (77.649692ms)
 [TC-15] Gerçekleşen: ret öncesi görevli ekranı: Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).
 [TC-15] Gerçekleşen: ret sonrası Ali açık talep=2, görevli ekranı: uyarı yok
-✔ TC-15 FR-10 Talep kapanınca uyarı kaybolur (127.420688ms)
+✔ TC-15 FR-10 Talep kapanınca uyarı kaybolur (57.387513ms)
 [TC-16] Gerçekleşen: Ali: Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).; Can: uyarı yok; müşteri: uyarı yok
-✔ TC-16 FR-10 Uyarıyı yalnızca yetkili kullanıcı görür (55.601864ms)
-ℹ tests 16
+✔ TC-16 FR-10 Uyarıyı yalnızca yetkili kullanıcı görür (48.748247ms)
+[TC-17] Gerçekleşen: görevli ekranı: Uyarı: Ali Vural üzerinde 4 açık talep var (eşik: 3).
+✔ TC-17 FR-09 Eşiğin üstünde uyarı güncel sayıyı gösterir (48.336296ms)
+[TC-18] Gerçekleşen: görevli ekranı: Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3). | Uyarı: Can Öztürk üzerinde 3 açık talep var (eşik: 3).
+✔ TC-18 FR-10 Görevli birden çok teknisyenin uyarısını birlikte görür (63.323501ms)
+ℹ tests 18
 ℹ suites 0
-ℹ pass 16
+ℹ pass 18
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 3008.838884
+ℹ duration_ms 2805.653582
 
 Çıkış kodu: 0

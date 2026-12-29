@@ -88,3 +88,27 @@ test('TC-16 FR-10 Uyarıyı yalnızca yetkili kullanıcı görür', async () => 
   assert.deepEqual(can.uyarilar, []);
   assert.deepEqual(musteri.uyarilar, []);
 });
+
+// Yeni bir talep açar ve verilen teknisyene atar.
+async function talepAta(teknisyen, ariza) {
+  assert.equal((await post('/talep', MEHMET, { ...YENI_TALEP, ariza })).durum, 302);
+  const [talep] = await sorgu('SELECT id FROM servis_talepleri WHERE ariza_aciklamasi = $1', [ariza]);
+  assert.equal((await post(`/talep/${talep.id}/ata`, ZEYNEP, { teknisyen_id: teknisyen })).durum, 302);
+}
+
+test('TC-17 FR-09 Eşiğin üstünde uyarı güncel sayıyı gösterir', async () => {
+  await talepAta(ALI, 'Arıza A');
+  await talepAta(ALI, 'Arıza B');
+  const sayfa = await sayfaAc(ZEYNEP);
+  gerceklesen('TC-17', `görevli ekranı: ${sayfa.ozet}`);
+  assert.deepEqual(sayfa.uyarilar, ['Uyarı: Ali Vural üzerinde 4 açık talep var (eşik: 3).']);
+});
+
+test('TC-18 FR-10 Görevli birden çok teknisyenin uyarısını birlikte görür', async () => {
+  await talepAta(ALI, 'Arıza A');
+  await talepAta(CAN, 'Arıza B');
+  await talepAta(CAN, 'Arıza C');
+  const sayfa = await sayfaAc(ZEYNEP);
+  gerceklesen('TC-18', `görevli ekranı: ${sayfa.ozet}`);
+  assert.deepEqual(sayfa.uyarilar, [ALI_UYARISI, 'Uyarı: Can Öztürk üzerinde 3 açık talep var (eşik: 3).']);
+});

@@ -13,7 +13,7 @@ Kabul kriterleri:
 
 ## FR-10 Uyarının güncellenmesi ve görünürlüğü (Jira: TSERV-32)
 
-Uyarı, veri her değiştiğinde yeniden hesaplanır ve yalnızca ilgili personele gösterilir.
+Uyarı, ana sayfa her açıldığında (her işlemden sonra ana sayfaya dönülür) güncel veriyle yeniden hesaplanır ve yalnızca ilgili personele gösterilir.
 
 Kabul kriterleri:
 - Yeni atama ile sayı 3'e çıkınca uyarı görünür.
