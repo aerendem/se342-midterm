@@ -178,3 +178,63 @@ Bu belge, testler çalıştırılmadan önce hazırlanmıştır. Mevcut gereksin
   1. Talep 1'in geçmişini veritabanından zamana göre oku.
   2. `GET /talep/:id/gecmis` sayfasını aç.
 - **Beklenen sonuç:** 6 kayıt vardır: `acik`, `atandi`, `inceleniyor`, `teklif_verildi`, `onarimda`, `tamamlandi`. Önceki ve yeni durumlar birbirini izler; değiştirenler sırasıyla Ayşe, Zeynep ve dört kez Ali'dir. Zamanlar doludur ve geriye gitmez. Sayfa açılır (200) ve durumlar bu sırayla görünür.
+
+## Yeni modül: İş yükü uyarısı (FR-09, FR-10)
+
+Bir teknisyenin açık talep sayısı 3'e ulaşınca veya 3'ü geçince ana sayfanın üstünde uyarı gösterilir. Uyarı her sayfa açılışında yeniden hesaplanır. Servis görevlisi tüm teknisyenlerin, teknisyen yalnızca kendi uyarısını görür; müşteri uyarı görmez. Testler `tests/uyari.test.js` dosyasındadır.
+
+### TC-13: 2 açık talepte uyarı gösterilmez
+
+- **Test ID:** TC-13
+- **Gereksinim ID:** FR-09
+- **Tür:** Normal / sınır değer (eşik altı)
+- **Ön koşullar:** Veritabanı seed verisiyle hazır. Ali Vural'ın 2 açık talebi var (Talep 3 ve Talep 5).
+- **Test verisi:** Zeynep Kaya; Ali Vural'ın seed talepleri.
+- **Adımlar:**
+  1. Ali Vural'ın açık talep sayısını veritabanından oku.
+  2. Zeynep Kaya olarak `GET /` ile ana sayfayı aç.
+- **Beklenen sonuç:** Açık talep sayısı 2'dir. Sayfa açılır (200) ve uyarı gösterilmez.
+
+### TC-14: 3. açık talepte uyarı gösterilir
+
+- **Test ID:** TC-14
+- **Gereksinim ID:** FR-09, FR-10
+- **Tür:** Sınır değer + entegrasyon
+- **Ön koşullar:** Veritabanı seed verisiyle hazır. Ali Vural'ın 2 açık talebi var (Talep 3 ve Talep 5).
+- **Test verisi:** Mehmet Demir yeni talep açar (cihaz türü `Tablet`, marka/model `Lenovo Tab M10`, arıza `Tablet dokunmaya tepki vermiyor.`); Zeynep Kaya talebi Ali Vural'a atar.
+- **Adımlar:**
+  1. Mehmet Demir `POST /talep` ile yeni talep açar.
+  2. Zeynep Kaya `POST /talep/:id/ata` ile talebi Ali Vural'a atar.
+  3. Ali Vural'ın açık talep sayısını oku.
+  4. Zeynep Kaya olarak `GET /` ile ana sayfayı aç.
+- **Beklenen sonuç:** Açık talep sayısı 3 olur. Görevli ana sayfanın üstünde, talep listesinden önce `Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).` uyarısını görür.
+
+### TC-15: Talep kapanınca uyarı kaybolur
+
+- **Test ID:** TC-15
+- **Gereksinim ID:** FR-10
+- **Tür:** Normal
+- **Ön koşullar:** Veritabanı seed verisiyle hazır. Ali Vural'ın 2 açık talebi var (Talep 3 ve Talep 5).
+- **Test verisi:** Mehmet Demir yeni talep açar (cihaz türü `Tablet`, marka/model `Lenovo Tab M10`, arıza `Tablet dokunmaya tepki vermiyor.`); Zeynep Kaya talebi Ali Vural'a atar. Ardından Ayşe Yılmaz Talep 5 için `ret` kararı verir.
+- **Adımlar:**
+  1. Mehmet Demir `POST /talep` ile yeni talep açar.
+  2. Zeynep Kaya `POST /talep/:id/ata` ile talebi Ali Vural'a atar.
+  3. Zeynep Kaya olarak ana sayfada uyarının göründüğünü kontrol et.
+  4. Ayşe Yılmaz `POST /talep/:id/karar` ile Talep 5'in teklifini reddeder.
+  5. Açık talep sayısını oku ve Zeynep Kaya olarak ana sayfayı yeniden aç.
+- **Beklenen sonuç:** Önce `Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).` uyarısı görünür. Ret sonrası açık talep sayısı 2'ye düşer ve uyarı kaybolur.
+
+### TC-16: Uyarıyı yalnızca yetkili kullanıcı görür
+
+- **Test ID:** TC-16
+- **Gereksinim ID:** FR-10
+- **Tür:** Negatif
+- **Ön koşullar:** Veritabanı seed verisiyle hazır. Ali Vural'ın 2 açık talebi var (Talep 3 ve Talep 5). Can Öztürk'ün 1 açık talebi var.
+- **Test verisi:** Mehmet Demir yeni talep açar (cihaz türü `Tablet`, marka/model `Lenovo Tab M10`, arıza `Tablet dokunmaya tepki vermiyor.`); Zeynep Kaya talebi Ali Vural'a atar. Sayfayı açanlar: Ali Vural, Can Öztürk, Ayşe Yılmaz.
+- **Adımlar:**
+  1. Mehmet Demir `POST /talep` ile yeni talep açar.
+  2. Zeynep Kaya `POST /talep/:id/ata` ile talebi Ali Vural'a atar.
+  3. Ali Vural olarak ana sayfayı aç.
+  4. Can Öztürk olarak ana sayfayı aç.
+  5. Ayşe Yılmaz (müşteri) olarak ana sayfayı aç.
+- **Beklenen sonuç:** Ali Vural kendi uyarısını görür: `Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).` Can Öztürk ve Ayşe Yılmaz hiçbir uyarı görmez.
