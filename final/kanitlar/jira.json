@@ -1,0 +1,185 @@
+{
+  "data": {
+    "isLast": true,
+    "appliedContentFormat": "markdown",
+    "issues": [
+      {
+        "id": "10128",
+        "key": "TSERV-29",
+        "fields": {
+          "summary": "[Final] Uygulama geliştirme, iş yükü uyarısı modülü ve test",
+          "status": {
+            "name": "Done",
+            "statusCategory": {
+              "name": "Done"
+            }
+          },
+          "assignee": {
+            "accountId": "70121:342692cb-0c71-4fa8-aa5c-94780beab301",
+            "displayName": "Eren"
+          },
+          "priority": {
+            "name": "High"
+          },
+          "issuetype": {
+            "id": "10000",
+            "name": "Epic"
+          },
+          "created": "2026-12-29T13:08+0300",
+          "labels": [
+            "final"
+          ]
+        }
+      },
+      {
+        "id": "10129",
+        "key": "TSERV-30",
+        "fields": {
+          "summary": "[Final] Vize gereksinimlerini uygulamaya dönüştür (FR-01 – FR-08)",
+          "status": {
+            "name": "Done",
+            "statusCategory": {
+              "name": "Done"
+            }
+          },
+          "assignee": {
+            "accountId": "70121:342692cb-0c71-4fa8-aa5c-94780beab301",
+            "displayName": "Eren"
+          },
+          "priority": {
+            "name": "High"
+          },
+          "issuetype": {
+            "id": "10005",
+            "name": "Task"
+          },
+          "created": "2026-12-29T13:08+0300",
+          "labels": [
+            "final",
+            "fr-01",
+            "fr-02",
+            "fr-03",
+            "fr-04",
+            "fr-05",
+            "fr-06",
+            "fr-07",
+            "fr-08"
+          ],
+          "parent": {
+            "key": "TSERV-29",
+            "fields": {
+              "summary": "[Final] Uygulama geliştirme, iş yükü uyarısı modülü ve test"
+            }
+          }
+        }
+      },
+      {
+        "id": "10130",
+        "key": "TSERV-31",
+        "fields": {
+          "summary": "[Final] FR-09 Teknisyen iş yükü uyarısı",
+          "status": {
+            "name": "Done",
+            "statusCategory": {
+              "name": "Done"
+            }
+          },
+          "assignee": {
+            "accountId": "70121:342692cb-0c71-4fa8-aa5c-94780beab301",
+            "displayName": "Eren"
+          },
+          "priority": {
+            "name": "High"
+          },
+          "issuetype": {
+            "id": "10005",
+            "name": "Task"
+          },
+          "created": "2026-12-29T13:08+0300",
+          "labels": [
+            "final",
+            "fr-09",
+            "yeni-modul"
+          ],
+          "parent": {
+            "key": "TSERV-29",
+            "fields": {
+              "summary": "[Final] Uygulama geliştirme, iş yükü uyarısı modülü ve test"
+            }
+          }
+        }
+      },
+      {
+        "id": "10131",
+        "key": "TSERV-32",
+        "fields": {
+          "summary": "[Final] FR-10 Uyarının güncellenmesi ve görünürlüğü",
+          "status": {
+            "name": "Done",
+            "statusCategory": {
+              "name": "Done"
+            }
+          },
+          "assignee": {
+            "accountId": "70121:342692cb-0c71-4fa8-aa5c-94780beab301",
+            "displayName": "Eren"
+          },
+          "priority": {
+            "name": "High"
+          },
+          "issuetype": {
+            "id": "10005",
+            "name": "Task"
+          },
+          "created": "2026-12-29T13:08+0300",
+          "labels": [
+            "final",
+            "fr-10",
+            "yeni-modul"
+          ],
+          "parent": {
+            "key": "TSERV-29",
+            "fields": {
+              "summary": "[Final] Uygulama geliştirme, iş yükü uyarısı modülü ve test"
+            }
+          }
+        }
+      },
+      {
+        "id": "10132",
+        "key": "TSERV-33",
+        "fields": {
+          "summary": "[Final] Statik inceleme ve dinamik testler",
+          "status": {
+            "name": "Done",
+            "statusCategory": {
+              "name": "Done"
+            }
+          },
+          "assignee": {
+            "accountId": "70121:342692cb-0c71-4fa8-aa5c-94780beab301",
+            "displayName": "Eren"
+          },
+          "priority": {
+            "name": "Medium"
+          },
+          "issuetype": {
+            "id": "10005",
+            "name": "Task"
+          },
+          "created": "2026-12-29T13:08+0300",
+          "labels": [
+            "final",
+            "test"
+          ],
+          "parent": {
+            "key": "TSERV-29",
+            "fields": {
+              "summary": "[Final] Uygulama geliştirme, iş yükü uyarısı modülü ve test"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,331 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>SE342 Final Raporu</title><style>
+@page { size: A4; margin: 16mm 14mm; }
+body { font-family: Arial, 'DejaVu Sans', sans-serif; font-size: 10.5pt; line-height: 1.4; color: #1d2420; max-width: 190mm; margin: auto; }
+h1 { font-size: 20pt; color: #205c4b; margin-bottom: 4px; } h2 { font-size: 14pt; color: #205c4b; border-bottom: 1px solid #c9d3cc; margin-top: 22px; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 14px 0 6px; break-after: avoid; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.5pt; } th, td { border: 1px solid #c9d3cc; padding: 4px 6px; text-align: left; vertical-align: top; }
+th { background: #eef3ec; } tr { break-inside: avoid; } .kv th { width: 24%; } .tc { break-inside: avoid; } td ol { margin: 0; padding-left: 18px; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.5pt; overflow-wrap: anywhere; }
+pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 7.5pt; background: #f4f6f4; padding: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.PASS { color: #1a7a34; } .FAIL { color: #b00020; } figure { margin: 10px 0; break-inside: avoid; } img { width: 100%; border: 1px solid #c9d3cc; } figcaption { font-size: 9pt; color: #4c564f; }
+a { color: #1a5fa8; }
+</style></head><body>
+<h1>SE342 Final Raporu</h1>
+<p><b>Teknik Servis ve Tamir Takip Sistemi</b></p>
+<table class="kv">
+<tr><th>Ders</th><td>SE 342 01 Software Validation and Testing</td></tr>
+<tr><th>Ad Soyad</th><td>Ali Eren Demireller</td></tr><tr><th>Öğrenci No</th><td>210706902</td></tr><tr><th>Tarih</th><td>29.12.2026</td></tr>
+<tr><th>GitHub</th><td><a href="https://github.com/aerendem/se342-midterm">https://github.com/aerendem/se342-midterm</a></td></tr>
+<tr><th>Video</th><td><!--VIDEO-->[YouTube bağlantısı eklenecek]<!--/VIDEO--></td></tr>
+<tr><th>Jira</th><td><a href="https://aed-proje.atlassian.net/issues/?jql=project%20%3D%20TSERV%20AND%20labels%20%3D%20final%20ORDER%20BY%20key%20ASC">TSERV projesindeki final kayıtları</a></td></tr>
+</table>
+
+<h2>1. Uygulama</h2>
+<p>Vizedeki sekiz işlevsel gereksinim (FR-01 – FR-08) Node.js ve Express ile web uygulamasına dönüştürüldü. Vizedeki <code>schema.sql</code> ve <code>seed.sql</code> değiştirilmeden, gömülü PostgreSQL (PGlite) üzerinde çalışır. Veritabanı kuralları (tetikleyici, CHECK, UNIQUE, FK) korunmuştur. Kullanıcı, demo amaçlı olarak parolasız bir listeden seçilir.</p>
+<table><tr><th>Gereksinim</th><th>İşlev</th><th>Kod (servis.js)</th><th>Testler</th></tr>
+<tr><td>FR-01</td><td>Talep açma</td><td><code>talepAc</code></td><td>TC-01, TC-02, TC-11</td></tr>
+<tr><td>FR-02</td><td>Teknisyene atama</td><td><code>teknisyenAta</code></td><td>TC-03, TC-04, TC-11</td></tr>
+<tr><td>FR-03</td><td>İnceleme başlatma</td><td><code>incelemeBaslat</code></td><td>TC-05, TC-06, TC-11</td></tr>
+<tr><td>FR-04</td><td>Fiyat teklifi</td><td><code>teklifVer</code></td><td>TC-06, TC-07, TC-08, TC-11</td></tr>
+<tr><td>FR-05</td><td>Müşteri kararı</td><td><code>kararVer</code></td><td>TC-09, TC-11</td></tr>
+<tr><td>FR-06</td><td>Onarım başlatma</td><td><code>onarimBaslat</code></td><td>TC-10, TC-11</td></tr>
+<tr><td>FR-07</td><td>Onarımı tamamlama</td><td><code>onarimTamamla</code></td><td>TC-11</td></tr>
+<tr><td>FR-08</td><td>Durum geçmişi</td><td><code>gecmisGetir</code></td><td>TC-11, TC-12</td></tr>
+<tr><td>FR-09</td><td>İş yükü uyarısı</td><td><code>uyarilariGetir (uyari.js)</code></td><td>TC-13, TC-14</td></tr>
+<tr><td>FR-10</td><td>Uyarının güncellenmesi</td><td><code>uyarilariGetir (uyari.js)</code></td><td>TC-14, TC-15, TC-16</td></tr>
+</table>
+
+<h2>2. Yeni modül ve değişiklikler: İş yükü uyarısı (Seçenek 3)</h2>
+<p>Seçenek 1 (durum yönetimi) vize kapsamında zaten bulunduğu için Seçenek 3 seçildi. Vize kapsamında iş yükü eşiği veya uyarı yoktur.</p>
+<h3>FR-09 Teknisyen iş yükü uyarısı (Jira: TSERV-31)</h3>
+<p>Bir teknisyene atanmış açık talep sayısı 3 veya daha fazla olduğunda uygulama içi uyarı gösterilir.</p>
+<p>Kabul kriterleri:</p>
+<ul>
+<li>2 açık talepte uyarı gösterilmez.</li>
+<li>3 ve üzeri açık talepte teknisyenin adı ve açık talep sayısı uyarıda gösterilir.</li>
+<li><code>reddedildi</code> ve <code>tamamlandi</code> durumundaki talepler sayılmaz.</li>
+</ul>
+<h3>FR-10 Uyarının güncellenmesi ve görünürlüğü (Jira: TSERV-32)</h3>
+<p>Uyarı, veri her değiştiğinde yeniden hesaplanır ve yalnızca ilgili personele gösterilir.</p>
+<p>Kabul kriterleri:</p>
+<ul>
+<li>Yeni atama ile sayı 3&#39;e çıkınca uyarı görünür.</li>
+<li>Bir talep kapanıp sayı 3&#39;ün altına inince uyarı kaybolur.</li>
+<li>Servis görevlisi tüm teknisyenlerin, teknisyen yalnızca kendi uyarısını görür. Müşteri uyarı görmez.</li>
+</ul>
+<h3>Tasarım değişiklikleri</h3>
+<ul>
+<li>Kod: <code>uyari.js</code> eklendi; <code>app.js</code> ve <code>sayfalar.js</code> uyarıyı gösterecek şekilde güncellendi.</li>
+<li>UML: Use case diyagramına &quot;İş yükü uyarısını görüntüle&quot; eklendi (<code>diagrams/use-case-final.png</code>).</li>
+<li>Veritabanı ve ERD: Değişiklik gerekmedi. Uyarı mevcut <code>servis_talepleri</code> ve <code>kullanicilar</code> tablolarından hesaplanır.</li>
+<li>Durum diyagramı: Yeni durum veya geçiş olmadığı için değişmedi.</li>
+</ul>
+
+<figure><img src="../diagrams/use-case-final.png"><figcaption>Şekil 1. Güncellenmiş use case diyagramı. Yeni kullanım durumu turuncu gösterilmiştir.</figcaption></figure>
+
+<h2>3. Jira kanıtları</h2>
+<p>Final kayıtları TSERV projesinde <code>final</code> etiketiyle açıldı. Vize kayıtları (TSERV-1 – TSERV-28) değiştirilmedi. Aşağıdaki tablo Jira'dan alınan dökümden (<code>final/kanitlar/jira.json</code>) oluşturuldu.</p>
+<table><tr><th>Anahtar</th><th>Tür</th><th>Başlık</th><th>Sorumlu</th><th>Durum</th></tr>
+<tr><td><a href="https://aed-proje.atlassian.net/browse/TSERV-29">TSERV-29</a></td><td>Epic</td><td>[Final] Uygulama geliştirme, iş yükü uyarısı modülü ve test</td><td>Eren</td><td>Done</td></tr>
+<tr><td><a href="https://aed-proje.atlassian.net/browse/TSERV-30">TSERV-30</a></td><td>Task</td><td>[Final] Vize gereksinimlerini uygulamaya dönüştür (FR-01 – FR-08)</td><td>Eren</td><td>Done</td></tr>
+<tr><td><a href="https://aed-proje.atlassian.net/browse/TSERV-31">TSERV-31</a></td><td>Task</td><td>[Final] FR-09 Teknisyen iş yükü uyarısı</td><td>Eren</td><td>Done</td></tr>
+<tr><td><a href="https://aed-proje.atlassian.net/browse/TSERV-32">TSERV-32</a></td><td>Task</td><td>[Final] FR-10 Uyarının güncellenmesi ve görünürlüğü</td><td>Eren</td><td>Done</td></tr>
+<tr><td><a href="https://aed-proje.atlassian.net/browse/TSERV-33">TSERV-33</a></td><td>Task</td><td>[Final] Statik inceleme ve dinamik testler</td><td>Eren</td><td>Done</td></tr>
+</table>
+<p><a href="https://aed-proje.atlassian.net/browse/TSERV-31">TSERV-31</a> ve <a href="https://aed-proje.atlassian.net/browse/TSERV-32">TSERV-32</a> kayıtlarının açıklamasında gereksinim metni ve kabul kriterleri yer alır. <!--JIRAIMG--></p>
+
+<h2>4. Statik test</h2>
+<p><b>Yöntem:</b> Kontrol listeli kod incelemesi (review). Kod çalıştırılmadan okunarak gereksinimlerle ve veritabanı şemasıyla karşılaştırıldı. İlgili Jira kaydı: <a href="https://aed-proje.atlassian.net/browse/TSERV-33">TSERV-33</a>.</p>
+<table><tr><th>#</th><th>Kontrol</th><th>Konum</th><th>Bulgu</th></tr>
+<tr><td>S1</td><td>Eşik karşılaştırması FR-09 ile aynı mı?</td><td><code>uyari.js</code> satır 4, 18; <a href="https://aed-proje.atlassian.net/browse/TSERV-31">TSERV-31</a></td><td>Uygun. <code>ESIK = 3</code> ve <code>HAVING COUNT(*) &gt;= $3</code>, "3 veya daha fazla" kuralını karşılıyor.</td></tr>
+<tr><td>S2</td><td>Kapalı talepler sayımdan çıkarılmış mı?</td><td><code>uyari.js</code> satır 15; <code>gereksinimler.md</code> V-03</td><td>Uygun. <code>reddedildi</code> ve <code>tamamlandi</code> listede yok. <code>acik</code> da listede yok, ancak şemadaki CHECK nedeniyle bu durumda teknisyen atanmış olamaz.</td></tr>
+<tr><td>S3</td><td>Uyarı yeniden hesaplanıyor ve doğru kişiye gösteriliyor mu?</td><td><code>app.js</code> satır 35; <code>uyari.js</code> satır 9, 16; <a href="https://aed-proje.atlassian.net/browse/TSERV-32">TSERV-32</a></td><td>Uygun. Her ana sayfa isteğinde sorgu yeniden çalışıyor. Müşteriye boş liste dönüyor, teknisyen yalnızca kendi kaydını görüyor.</td></tr>
+<tr><td>S4</td><td>Değişikliği yapan kişi geçmişe iletiliyor mu?</td><td><code>db.js</code> satır 24-25; V-05</td><td>Uygun. <code>app.kullanici_id</code> aynı transaction içinde ayarlanıyor ve işlem bitince sıfırlanıyor.</td></tr>
+<tr><td>S5</td><td>SQL ve HTML girdileri güvenli mi?</td><td><code>servis.js</code>, <code>uyari.js</code>; <code>sayfalar.js</code> satır 4-11</td><td>Uygun. Sorgular parametreli ($1, $2). Kullanıcı metinleri <code>esc()</code> ile kodlanıyor.</td></tr>
+<tr><td>S6</td><td>Yorum ile kod tutarlı mı?</td><td><code>servis.js</code> satır 14-15</td><td>Düşük önem. Yorum "işlem bitene kadar kilitler" diyor ama sorguda <code>FOR UPDATE</code> yok. PGlite tek bağlantıda transaction'ları sırayla çalıştırdığı için bu uygulamada etkisi yok. Çok bağlantılı bir PostgreSQL sunucusunda eşzamanlı işlem riski doğar. Açık bırakıldı.</td></tr>
+<tr><td>S7</td><td>Kimlik doğrulama var mı?</td><td><code>app.js</code> satır 26-28</td><td>Kabul edilen risk. Kullanıcı parolasız seçiliyor ve çerez değiştirilerek başka kullanıcı olunabiliyor. Kimlik doğrulama vize kapsamında yok; uygulama yalnızca yerel demo içindir.</td></tr>
+</table>
+
+<h2>5. Test senaryoları ve sonuçları</h2>
+<p>Beklenen sonuçlar çalıştırmadan önce <code>final/test-tasarimi.md</code> dosyasına yazıldı (commit <code>2938536</code> ve <code>558a03e</code>). Testler çalışan uygulamaya HTTP isteği gönderir ve sonucu veritabanından doğrular. Her testten önce veritabanı <code>seed.sql</code> verisine döndürülür. HTTP 302 başarılı işlemi, 400 reddedilen işlemi gösterir. Talep numaraları <code>seed.sql</code> içindeki sıradır.</p>
+<table><tr><th>Test ID</th><th>Gereksinim</th><th>Tür</th><th>Durum</th></tr>
+<tr><td>TC-01</td><td>FR-01</td><td>Normal + Regresyon</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-02</td><td>FR-01</td><td>Negatif + Regresyon</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-03</td><td>FR-02</td><td>Normal + Regresyon</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-04</td><td>FR-02</td><td>Negatif + Regresyon</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-05</td><td>FR-03</td><td>Normal + Regresyon</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-06</td><td>FR-03, FR-04</td><td>Negatif + Regresyon</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-07</td><td>FR-04</td><td>Sınır değer + Regresyon</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-08</td><td>FR-04</td><td>Negatif + Regresyon</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-09</td><td>FR-05</td><td>Normal + Regresyon</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-10</td><td>FR-06</td><td>Negatif + Regresyon</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-11</td><td>FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07, FR-08</td><td>Entegrasyon (uçtan uca) + Regresyon</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-12</td><td>FR-08</td><td>Normal + Regresyon</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-13</td><td>FR-09</td><td>Normal / sınır değer (eşik altı)</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-14</td><td>FR-09, FR-10</td><td>Sınır değer + entegrasyon</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-15</td><td>FR-10</td><td>Normal</td><td><b class="PASS">PASS</b></td></tr><tr><td>TC-16</td><td>FR-10</td><td>Negatif</td><td><b class="PASS">PASS</b></td></tr>
+</table>
+<div class="tc"><h3>TC-01: Müşteri servis talebi açar</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-01</td></tr><tr><th>Gereksinim ID</th><td>FR-01</td></tr><tr><th>Test türü</th><td>Normal + Regresyon</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır.</td></tr><tr><th>Test verisi</th><td>Mehmet Demir; cihaz türü <code>Tablet</code>, marka/model <code>Lenovo Tab M10</code>, arıza <code>Tablet dokunmaya tepki vermiyor.</code></td></tr>
+<tr><th>Adımlar</th><td><ol><li><code>POST /talep</code> ile talebi gönder.</li><li>Talebi, cihazı ve durum geçmişini veritabanından oku.</li><li><code>GET /</code> ile müşterinin listesini aç.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>İşlem başarılı olur. Talep ve cihaz Mehmet Demir adına, girilen bilgilerle kaydedilir. Durum <code>acik</code> olur. Geçmişte önceki durumu boş, yeni durumu <code>acik</code> olan ve Mehmet Demir&#39;in yaptığı tek kayıt bulunur. Talep listede görünür.</td></tr><tr><th>Gerçekleşen sonuç</th><td>HTTP 302, durum=acik, cihaz=Tablet Lenovo Tab M10, geçmiş kaydı=1</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-01], <code>regresyon-once.log</code>, <code>regresyon-sonra.log</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-02: Boş arıza açıklaması reddedilir</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-02</td></tr><tr><th>Gereksinim ID</th><td>FR-01</td></tr><tr><th>Test türü</th><td>Negatif + Regresyon</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır.</td></tr><tr><th>Test verisi</th><td>Mehmet Demir; cihaz türü <code>Tablet</code>, marka/model <code>Lenovo Tab M10</code>, arıza boş.</td></tr>
+<tr><th>Adımlar</th><td><ol><li>Talep sayısını oku.</li><li><code>POST /talep</code> ile talebi gönder.</li><li>Talep sayısını yeniden oku.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>İşlem reddedilir ve talep sayısı değişmez.</td></tr><tr><th>Gerçekleşen sonuç</th><td>HTTP 400, talep sayısı 5 -&gt; 5</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-02], <code>regresyon-once.log</code>, <code>regresyon-sonra.log</code>, <code>TC-02.png</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-03: Görevli talebi teknisyene atar</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-03</td></tr><tr><th>Gereksinim ID</th><td>FR-02</td></tr><tr><th>Test türü</th><td>Normal + Regresyon</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır. Mehmet Demir yeni bir talep açmış, talep <code>acik</code> durumunda.</td></tr><tr><th>Test verisi</th><td>Zeynep Kaya; atanacak kişi Can Öztürk.</td></tr>
+<tr><th>Adımlar</th><td><ol><li><code>POST /talep/:id/ata</code> ile atamayı gönder.</li><li>Talebi ve son geçmiş kaydını oku.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>İşlem başarılı olur. Durum <code>atandi</code>, teknisyen Can Öztürk olur. Geçmişe Zeynep Kaya&#39;nın yaptığı <code>acik</code> → <code>atandi</code> kaydı yazılır.</td></tr><tr><th>Gerçekleşen sonuç</th><td>HTTP 302, durum=atandi, teknisyen=10000000-0000-4000-8000-000000000005, geçmiş=acik -&gt; atandi</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-03], <code>regresyon-once.log</code>, <code>regresyon-sonra.log</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-04: Teknisyen olmayan kullanıcıya atama reddedilir</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-04</td></tr><tr><th>Gereksinim ID</th><td>FR-02</td></tr><tr><th>Test türü</th><td>Negatif + Regresyon</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır. Mehmet Demir yeni bir talep açmış, talep <code>acik</code> durumunda.</td></tr><tr><th>Test verisi</th><td>Zeynep Kaya; atanacak kişi Ayşe Yılmaz (müşteri).</td></tr>
+<tr><th>Adımlar</th><td><ol><li><code>POST /talep/:id/ata</code> ile atamayı gönder.</li><li>Talebi ve geçmişini oku.</li><li>Aynı atamayı doğrudan SQL ile dene.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>İşlem reddedilir. Durum <code>acik</code>, teknisyen boş kalır; geçmişte tek kayıt vardır. Veritabanı doğrudan atamayı da reddeder.</td></tr><tr><th>Gerçekleşen sonuç</th><td>HTTP 400, durum=acik, teknisyen=null, geçmiş kaydı=1</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-04], <code>regresyon-once.log</code>, <code>regresyon-sonra.log</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-05: Atanmış teknisyen incelemeyi başlatır</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-05</td></tr><tr><th>Gereksinim ID</th><td>FR-03</td></tr><tr><th>Test türü</th><td>Normal + Regresyon</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır. Talep 3 <code>atandi</code> durumunda.</td></tr><tr><th>Test verisi</th><td>Ali Vural; Talep 3.</td></tr>
+<tr><th>Adımlar</th><td><ol><li><code>POST /talep/:id/incele</code> isteğini gönder.</li><li>Talebi ve son geçmiş kaydını oku.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>İşlem başarılı olur. Durum <code>inceleniyor</code> olur. Geçmişe Ali Vural&#39;ın yaptığı <code>atandi</code> → <code>inceleniyor</code> kaydı yazılır.</td></tr><tr><th>Gerçekleşen sonuç</th><td>HTTP 302, durum=inceleniyor, geçmiş=atandi -&gt; inceleniyor</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-05], <code>regresyon-once.log</code>, <code>regresyon-sonra.log</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-06: Atanmamış teknisyen teklif veremez</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-06</td></tr><tr><th>Gereksinim ID</th><td>FR-03, FR-04</td></tr><tr><th>Test türü</th><td>Negatif + Regresyon</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır. Talep 4 Can Öztürk&#39;te, <code>inceleniyor</code> durumunda.</td></tr><tr><th>Test verisi</th><td>Ali Vural; Talep 4; tutar <code>500</code>, açıklama <code>Kapak contası değişimi.</code></td></tr>
+<tr><th>Adımlar</th><td><ol><li><code>POST /talep/:id/teklif</code> ile teklifi gönder.</li><li>Talebi ve tekliflerini oku.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>İşlem reddedilir. Teklif kaydedilmez, durum <code>inceleniyor</code> kalır.</td></tr><tr><th>Gerçekleşen sonuç</th><td>HTTP 400, durum=inceleniyor, teklif sayısı=0</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-06], <code>regresyon-once.log</code>, <code>regresyon-sonra.log</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-07: Teklif tutarı 0 reddedilir, 0.01 kabul edilir</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-07</td></tr><tr><th>Gereksinim ID</th><td>FR-04</td></tr><tr><th>Test türü</th><td>Sınır değer + Regresyon</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır. Talep 4 <code>inceleniyor</code> durumunda, teklifi yok.</td></tr><tr><th>Test verisi</th><td>Can Öztürk; Talep 4; tutar <code>0</code> ve <code>0.01</code>, açıklama <code>Kapak contası değişimi.</code></td></tr>
+<tr><th>Adımlar</th><td><ol><li><code>POST /talep/:id/teklif</code> ile <code>0</code> tutarlı teklifi gönder ve veritabanını kontrol et.</li><li>Aynı teklifi <code>0.01</code> tutarıyla gönder ve veritabanını kontrol et.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td><code>0</code> reddedilir; teklif oluşmaz ve durum <code>inceleniyor</code> kalır. <code>0.01</code> kabul edilir; <code>bekliyor</code> kararlı tek teklif oluşur ve durum <code>teklif_verildi</code> olur.</td></tr><tr><th>Gerçekleşen sonuç</th><td>tutar 0: HTTP 400, durum=inceleniyor, teklif sayısı=0<br>tutar 0.01: HTTP 302, durum=teklif_verildi, kayıtlı tutar=0.01</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-07], <code>regresyon-once.log</code>, <code>regresyon-sonra.log</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-08: Aynı talebe ikinci teklif reddedilir</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-08</td></tr><tr><th>Gereksinim ID</th><td>FR-04</td></tr><tr><th>Test türü</th><td>Negatif + Regresyon</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır. Talep 5&#39;in 2750 TL&#39;lik teklifi var.</td></tr><tr><th>Test verisi</th><td>Ali Vural; Talep 5; tutar <code>1000</code>, açıklama <code>İkinci teklif.</code></td></tr>
+<tr><th>Adımlar</th><td><ol><li><code>POST /talep/:id/teklif</code> ile ikinci teklifi gönder.</li><li>Talebi ve tekliflerini oku.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>İşlem reddedilir. 2750 TL&#39;lik tek teklif kalır, durum <code>teklif_verildi</code> olarak kalır.</td></tr><tr><th>Gerçekleşen sonuç</th><td>HTTP 400, durum=teklif_verildi, teklif sayısı=1, tutar=2750.00</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-08], <code>regresyon-once.log</code>, <code>regresyon-sonra.log</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-09: Müşteri teklifi reddeder, talep kapanır</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-09</td></tr><tr><th>Gereksinim ID</th><td>FR-05</td></tr><tr><th>Test türü</th><td>Normal + Regresyon</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır. Talep 5&#39;in teklifi karar bekliyor.</td></tr><tr><th>Test verisi</th><td>Ayşe Yılmaz; Talep 5; karar <code>ret</code>. Ardından Ali Vural.</td></tr>
+<tr><th>Adımlar</th><td><ol><li><code>POST /talep/:id/karar</code> ile ret kararını gönder.</li><li>Talebi ve teklifi oku.</li><li>Ali Vural olarak <code>POST /talep/:id/onarim</code> isteğini gönder.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>Karar <code>ret</code> olur ve karar tarihi yazılır. Durum <code>reddedildi</code> olur ve kapanış tarihi yazılır. Onarım başlatma girişimi reddedilir, durum <code>reddedildi</code> kalır.</td></tr><tr><th>Gerçekleşen sonuç</th><td>HTTP 302, karar=ret, durum=reddedildi, kapanış tarihi=dolu</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-09], <code>regresyon-once.log</code>, <code>regresyon-sonra.log</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-10: Teklif kabul edilmeden onarım başlatılamaz</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-10</td></tr><tr><th>Gereksinim ID</th><td>FR-06</td></tr><tr><th>Test türü</th><td>Negatif + Regresyon</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır. Talep 5&#39;in teklifi karar bekliyor.</td></tr><tr><th>Test verisi</th><td>Ali Vural; Talep 5.</td></tr>
+<tr><th>Adımlar</th><td><ol><li><code>POST /talep/:id/onarim</code> isteğini gönder.</li><li>Talebi ve teklifi oku.</li><li>Durumu doğrudan SQL ile <code>onarimda</code> yapmayı dene.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>İşlem reddedilir. Karar <code>bekliyor</code>, durum <code>teklif_verildi</code> kalır. Veritabanı doğrudan geçişi de reddeder.</td></tr><tr><th>Gerçekleşen sonuç</th><td>HTTP 400, karar=bekliyor, durum=teklif_verildi</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-10], <code>regresyon-once.log</code>, <code>regresyon-sonra.log</code>, <code>TC-10.png</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-11: Talebin açılıştan tamamlanmaya uçtan uca akışı</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-11</td></tr><tr><th>Gereksinim ID</th><td>FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07, FR-08</td></tr><tr><th>Test türü</th><td>Entegrasyon (uçtan uca) + Regresyon</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır.</td></tr><tr><th>Test verisi</th><td>Mehmet Demir; cihaz türü <code>Tablet</code>, marka/model <code>Lenovo Tab M10</code>, arıza <code>Tablet dokunmaya tepki vermiyor.</code> Atayan Zeynep Kaya, teknisyen Can Öztürk; teklif <code>1500</code>, açıklama <code>Dokunmatik panel değişimi.</code>, karar <code>kabul</code>.</td></tr>
+<tr><th>Adımlar</th><td><ol><li>Mehmet Demir talebi açar.</li><li>Zeynep Kaya talebi Can Öztürk&#39;e atar.</li><li>Can Öztürk incelemeyi başlatır.</li><li>Can Öztürk teklif verir.</li><li>Mehmet Demir teklifi kabul eder.</li><li>Can Öztürk onarımı başlatır.</li><li>Can Öztürk onarımı tamamlar.</li><li>Geçmişi veritabanından oku ve <code>GET /talep/:id/gecmis</code> sayfasını aç.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>Her adım başarılıdır ve durum sırasıyla <code>acik</code>, <code>atandi</code>, <code>inceleniyor</code>, <code>teklif_verildi</code> olur. Kabulde 1500 TL&#39;lik teklifin kararı <code>kabul</code> olur, karar tarihi yazılır, durum <code>teklif_verildi</code> kalır. Sonra durum <code>onarimda</code> ve <code>tamamlandi</code> olur, kapanış tarihi yazılır. Geçmişte 6 kayıt vardır; önceki ve yeni durumlar birbirini izler, değiştirenler sırasıyla Mehmet, Zeynep ve dört kez Can&#39;dır, zamanlar doludur. Sayfada durumlar bu sırayla görünür.</td></tr><tr><th>Gerçekleşen sonuç</th><td>kabul sonrası: karar=kabul, durum=teklif_verildi<br>son durum=tamamlandi, kapanış tarihi=dolu, geçmiş=acik &gt; atandi &gt; inceleniyor &gt; teklif_verildi &gt; onarimda &gt; tamamlandi</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-11], <code>regresyon-once.log</code>, <code>regresyon-sonra.log</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-12: Talep 1 geçmişi kronolojik sırayla listelenir</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-12</td></tr><tr><th>Gereksinim ID</th><td>FR-08</td></tr><tr><th>Test türü</th><td>Normal + Regresyon</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır. Talep 1 <code>tamamlandi</code> durumunda.</td></tr><tr><th>Test verisi</th><td>Ayşe Yılmaz; Talep 1.</td></tr>
+<tr><th>Adımlar</th><td><ol><li>Talep 1&#39;in geçmişini veritabanından zamana göre oku.</li><li><code>GET /talep/:id/gecmis</code> sayfasını aç.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>6 kayıt vardır: <code>acik</code>, <code>atandi</code>, <code>inceleniyor</code>, <code>teklif_verildi</code>, <code>onarimda</code>, <code>tamamlandi</code>. Önceki ve yeni durumlar birbirini izler; değiştirenler sırasıyla Ayşe, Zeynep ve dört kez Ali&#39;dir. Zamanlar doludur ve geriye gitmez. Sayfa açılır (200) ve durumlar bu sırayla görünür.</td></tr><tr><th>Gerçekleşen sonuç</th><td>HTTP 200, kayıt=6, sıra=acik &gt; atandi &gt; inceleniyor &gt; teklif_verildi &gt; onarimda &gt; tamamlandi, sayfada sıralı=true</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-12], <code>regresyon-once.log</code>, <code>regresyon-sonra.log</code>, <code>TC-12.png</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-13: 2 açık talepte uyarı gösterilmez</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-13</td></tr><tr><th>Gereksinim ID</th><td>FR-09</td></tr><tr><th>Test türü</th><td>Normal / sınır değer (eşik altı)</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır. Ali Vural&#39;ın 2 açık talebi var (Talep 3 ve Talep 5).</td></tr><tr><th>Test verisi</th><td>Zeynep Kaya; Ali Vural&#39;ın seed talepleri.</td></tr>
+<tr><th>Adımlar</th><td><ol><li>Ali Vural&#39;ın açık talep sayısını veritabanından oku.</li><li>Zeynep Kaya olarak <code>GET /</code> ile ana sayfayı aç.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>Açık talep sayısı 2&#39;dir. Sayfa açılır (200) ve uyarı gösterilmez.</td></tr><tr><th>Gerçekleşen sonuç</th><td>Ali açık talep=2, görevli ekranı: uyarı yok</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-13], <code>TC-13.png</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-14: 3. açık talepte uyarı gösterilir</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-14</td></tr><tr><th>Gereksinim ID</th><td>FR-09, FR-10</td></tr><tr><th>Test türü</th><td>Sınır değer + entegrasyon</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır. Ali Vural&#39;ın 2 açık talebi var (Talep 3 ve Talep 5).</td></tr><tr><th>Test verisi</th><td>Mehmet Demir yeni talep açar (cihaz türü <code>Tablet</code>, marka/model <code>Lenovo Tab M10</code>, arıza <code>Tablet dokunmaya tepki vermiyor.</code>); Zeynep Kaya talebi Ali Vural&#39;a atar.</td></tr>
+<tr><th>Adımlar</th><td><ol><li>Mehmet Demir <code>POST /talep</code> ile yeni talep açar.</li><li>Zeynep Kaya <code>POST /talep/:id/ata</code> ile talebi Ali Vural&#39;a atar.</li><li>Ali Vural&#39;ın açık talep sayısını oku.</li><li>Zeynep Kaya olarak <code>GET /</code> ile ana sayfayı aç.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>Açık talep sayısı 3 olur. Görevli ana sayfanın üstünde, talep listesinden önce <code>Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).</code> uyarısını görür.</td></tr><tr><th>Gerçekleşen sonuç</th><td>Ali açık talep=3, görevli ekranı: Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-14], <code>TC-14.png</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-15: Talep kapanınca uyarı kaybolur</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-15</td></tr><tr><th>Gereksinim ID</th><td>FR-10</td></tr><tr><th>Test türü</th><td>Normal</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır. Ali Vural&#39;ın 2 açık talebi var (Talep 3 ve Talep 5).</td></tr><tr><th>Test verisi</th><td>Mehmet Demir yeni talep açar (cihaz türü <code>Tablet</code>, marka/model <code>Lenovo Tab M10</code>, arıza <code>Tablet dokunmaya tepki vermiyor.</code>); Zeynep Kaya talebi Ali Vural&#39;a atar. Ardından Ayşe Yılmaz Talep 5 için <code>ret</code> kararı verir.</td></tr>
+<tr><th>Adımlar</th><td><ol><li>Mehmet Demir <code>POST /talep</code> ile yeni talep açar.</li><li>Zeynep Kaya <code>POST /talep/:id/ata</code> ile talebi Ali Vural&#39;a atar.</li><li>Zeynep Kaya olarak ana sayfada uyarının göründüğünü kontrol et.</li><li>Ayşe Yılmaz <code>POST /talep/:id/karar</code> ile Talep 5&#39;in teklifini reddeder.</li><li>Açık talep sayısını oku ve Zeynep Kaya olarak ana sayfayı yeniden aç.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>Önce <code>Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).</code> uyarısı görünür. Ret sonrası açık talep sayısı 2&#39;ye düşer ve uyarı kaybolur.</td></tr><tr><th>Gerçekleşen sonuç</th><td>ret öncesi görevli ekranı: Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).<br>ret sonrası Ali açık talep=2, görevli ekranı: uyarı yok</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-15], <code>TC-15.png</code></td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+<div class="tc"><h3>TC-16: Uyarıyı yalnızca yetkili kullanıcı görür</h3><table class="kv">
+<tr><th>Test ID</th><td>TC-16</td></tr><tr><th>Gereksinim ID</th><td>FR-10</td></tr><tr><th>Test türü</th><td>Negatif</td></tr><tr><th>Ön koşul</th><td>Veritabanı seed verisiyle hazır. Ali Vural&#39;ın 2 açık talebi var (Talep 3 ve Talep 5). Can Öztürk&#39;ün 1 açık talebi var.</td></tr><tr><th>Test verisi</th><td>Mehmet Demir yeni talep açar (cihaz türü <code>Tablet</code>, marka/model <code>Lenovo Tab M10</code>, arıza <code>Tablet dokunmaya tepki vermiyor.</code>); Zeynep Kaya talebi Ali Vural&#39;a atar. Sayfayı açanlar: Ali Vural, Can Öztürk, Ayşe Yılmaz.</td></tr>
+<tr><th>Adımlar</th><td><ol><li>Mehmet Demir <code>POST /talep</code> ile yeni talep açar.</li><li>Zeynep Kaya <code>POST /talep/:id/ata</code> ile talebi Ali Vural&#39;a atar.</li><li>Ali Vural olarak ana sayfayı aç.</li><li>Can Öztürk olarak ana sayfayı aç.</li><li>Ayşe Yılmaz (müşteri) olarak ana sayfayı aç.</li></ol></td></tr><tr><th>Beklenen sonuç</th><td>Ali Vural kendi uyarısını görür: <code>Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).</code> Can Öztürk ve Ayşe Yılmaz hiçbir uyarı görmez.</td></tr><tr><th>Gerçekleşen sonuç</th><td>Ali: Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).; Can: uyarı yok; müşteri: uyarı yok</td></tr>
+<tr><th>Durum</th><td><b class="PASS">PASS</b></td></tr><tr><th>Kanıt</th><td><code>final/kanitlar/tum-testler.log</code> [TC-16]</td></tr><tr><th>Jira hata ID</th><td>-</td></tr></table></div>
+
+<h2>6. Regresyon kontrolü</h2>
+<p>TC-01 – TC-12 yeni modül eklenmeden önce (2026-12-29T10:07:51Z) ve eklendikten sonra (2026-12-29T10:08:16Z) aynı test dosyası ve aynı başlangıç verisiyle çalıştırıldı. <code>tests/mevcut.test.js</code> iki çalıştırma arasında değişmedi.</p>
+<table><tr><th>Test ID</th><th>Modül öncesi</th><th>Modül sonrası</th><th>Gerçekleşen sonuç aynı mı?</th></tr>
+<tr><td>TC-01</td><td><b class="PASS">PASS</b></td><td><b class="PASS">PASS</b></td><td>Evet</td></tr><tr><td>TC-02</td><td><b class="PASS">PASS</b></td><td><b class="PASS">PASS</b></td><td>Evet</td></tr><tr><td>TC-03</td><td><b class="PASS">PASS</b></td><td><b class="PASS">PASS</b></td><td>Evet</td></tr><tr><td>TC-04</td><td><b class="PASS">PASS</b></td><td><b class="PASS">PASS</b></td><td>Evet</td></tr><tr><td>TC-05</td><td><b class="PASS">PASS</b></td><td><b class="PASS">PASS</b></td><td>Evet</td></tr><tr><td>TC-06</td><td><b class="PASS">PASS</b></td><td><b class="PASS">PASS</b></td><td>Evet</td></tr><tr><td>TC-07</td><td><b class="PASS">PASS</b></td><td><b class="PASS">PASS</b></td><td>Evet</td></tr><tr><td>TC-08</td><td><b class="PASS">PASS</b></td><td><b class="PASS">PASS</b></td><td>Evet</td></tr><tr><td>TC-09</td><td><b class="PASS">PASS</b></td><td><b class="PASS">PASS</b></td><td>Evet</td></tr><tr><td>TC-10</td><td><b class="PASS">PASS</b></td><td><b class="PASS">PASS</b></td><td>Evet</td></tr><tr><td>TC-11</td><td><b class="PASS">PASS</b></td><td><b class="PASS">PASS</b></td><td>Evet</td></tr><tr><td>TC-12</td><td><b class="PASS">PASS</b></td><td><b class="PASS">PASS</b></td><td>Evet</td></tr>
+</table>
+
+<h2>7. Çalıştırma kanıtları</h2>
+<h3>Tüm testler (final/kanitlar/tum-testler.log)</h3><pre>Zaman: 2026-12-29T10:08:19Z
+Komut: npm test
+Node: v22.24.0
+
+
+&gt; teknik-servis@1.0.0 test
+&gt; node --test --test-reporter=spec tests/mevcut.test.js tests/uyari.test.js
+
+[TC-01] Gerçekleşen: HTTP 302, durum=acik, cihaz=Tablet Lenovo Tab M10, geçmiş kaydı=1
+✔ TC-01 FR-01 Müşteri servis talebi açar (2319.674919ms)
+[TC-02] Gerçekleşen: HTTP 400, talep sayısı 5 -&gt; 5
+✔ TC-02 FR-01 Boş arıza açıklaması reddedilir (43.348174ms)
+[TC-03] Gerçekleşen: HTTP 302, durum=atandi, teknisyen=10000000-0000-4000-8000-000000000005, geçmiş=acik -&gt; atandi
+✔ TC-03 FR-02 Görevli talebi teknisyene atar (51.663883ms)
+[TC-04] Gerçekleşen: HTTP 400, durum=acik, teknisyen=null, geçmiş kaydı=1
+✔ TC-04 FR-02 Teknisyen olmayan kullanıcıya atama reddedilir (49.750792ms)
+[TC-05] Gerçekleşen: HTTP 302, durum=inceleniyor, geçmiş=atandi -&gt; inceleniyor
+✔ TC-05 FR-03 Atanmış teknisyen incelemeyi başlatır (38.678265ms)
+[TC-06] Gerçekleşen: HTTP 400, durum=inceleniyor, teklif sayısı=0
+✔ TC-06 FR-03/FR-04 Atanmamış teknisyen teklif veremez (40.174987ms)
+[TC-07] Gerçekleşen: tutar 0: HTTP 400, durum=inceleniyor, teklif sayısı=0
+[TC-07] Gerçekleşen: tutar 0.01: HTTP 302, durum=teklif_verildi, kayıtlı tutar=0.01
+✔ TC-07 FR-04 Teklif tutarı 0 reddedilir, 0.01 kabul edilir (49.95186ms)
+[TC-08] Gerçekleşen: HTTP 400, durum=teklif_verildi, teklif sayısı=1, tutar=2750.00
+✔ TC-08 FR-04 Aynı talebe ikinci teklif reddedilir (51.553318ms)
+[TC-09] Gerçekleşen: HTTP 302, karar=ret, durum=reddedildi, kapanış tarihi=dolu
+✔ TC-09 FR-05 Müşteri teklifi reddeder, talep kapanır (59.040627ms)
+[TC-10] Gerçekleşen: HTTP 400, karar=bekliyor, durum=teklif_verildi
+✔ TC-10 FR-06 Teklif kabul edilmeden onarım başlatılamaz (35.685171ms)
+[TC-11] Gerçekleşen: kabul sonrası: karar=kabul, durum=teklif_verildi
+[TC-11] Gerçekleşen: son durum=tamamlandi, kapanış tarihi=dolu, geçmiş=acik &gt; atandi &gt; inceleniyor &gt; teklif_verildi &gt; onarimda &gt; tamamlandi
+✔ TC-11 FR-01..FR-08 Talebin açılıştan tamamlanmaya uçtan uca akışı (61.785721ms)
+[TC-12] Gerçekleşen: HTTP 200, kayıt=6, sıra=acik &gt; atandi &gt; inceleniyor &gt; teklif_verildi &gt; onarimda &gt; tamamlandi, sayfada sıralı=true
+✔ TC-12 FR-08 Talep 1 geçmişi kronolojik sırayla listelenir (36.020427ms)
+[TC-13] Gerçekleşen: Ali açık talep=2, görevli ekranı: uyarı yok
+✔ TC-13 FR-09 2 açık talepte uyarı gösterilmez (2262.276169ms)
+[TC-14] Gerçekleşen: Ali açık talep=3, görevli ekranı: Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).
+✔ TC-14 FR-09/FR-10 3. açık talepte uyarı gösterilir (72.175662ms)
+[TC-15] Gerçekleşen: ret öncesi görevli ekranı: Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).
+[TC-15] Gerçekleşen: ret sonrası Ali açık talep=2, görevli ekranı: uyarı yok
+✔ TC-15 FR-10 Talep kapanınca uyarı kaybolur (127.420688ms)
+[TC-16] Gerçekleşen: Ali: Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).; Can: uyarı yok; müşteri: uyarı yok
+✔ TC-16 FR-10 Uyarıyı yalnızca yetkili kullanıcı görür (55.601864ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3008.838884
+
+Çıkış kodu: 0</pre>
+<h3>Regresyon, modül öncesi (final/kanitlar/regresyon-once.log)</h3><pre>Zaman: 2026-12-29T10:07:51Z
+Komut: npm test
+Node: v22.24.0
+
+
+&gt; teknik-servis@1.0.0 test
+&gt; node --test --test-reporter=spec tests/mevcut.test.js
+
+[TC-01] Gerçekleşen: HTTP 302, durum=acik, cihaz=Tablet Lenovo Tab M10, geçmiş kaydı=1
+✔ TC-01 FR-01 Müşteri servis talebi açar (1894.955085ms)
+[TC-02] Gerçekleşen: HTTP 400, talep sayısı 5 -&gt; 5
+✔ TC-02 FR-01 Boş arıza açıklaması reddedilir (38.645876ms)
+[TC-03] Gerçekleşen: HTTP 302, durum=atandi, teknisyen=10000000-0000-4000-8000-000000000005, geçmiş=acik -&gt; atandi
+✔ TC-03 FR-02 Görevli talebi teknisyene atar (46.791976ms)
+[TC-04] Gerçekleşen: HTTP 400, durum=acik, teknisyen=null, geçmiş kaydı=1
+✔ TC-04 FR-02 Teknisyen olmayan kullanıcıya atama reddedilir (44.734641ms)
+[TC-05] Gerçekleşen: HTTP 302, durum=inceleniyor, geçmiş=atandi -&gt; inceleniyor
+✔ TC-05 FR-03 Atanmış teknisyen incelemeyi başlatır (38.554891ms)
+[TC-06] Gerçekleşen: HTTP 400, durum=inceleniyor, teklif sayısı=0
+✔ TC-06 FR-03/FR-04 Atanmamış teknisyen teklif veremez (37.106874ms)
+[TC-07] Gerçekleşen: tutar 0: HTTP 400, durum=inceleniyor, teklif sayısı=0
+[TC-07] Gerçekleşen: tutar 0.01: HTTP 302, durum=teklif_verildi, kayıtlı tutar=0.01
+✔ TC-07 FR-04 Teklif tutarı 0 reddedilir, 0.01 kabul edilir (41.110575ms)
+[TC-08] Gerçekleşen: HTTP 400, durum=teklif_verildi, teklif sayısı=1, tutar=2750.00
+✔ TC-08 FR-04 Aynı talebe ikinci teklif reddedilir (40.528472ms)
+[TC-09] Gerçekleşen: HTTP 302, karar=ret, durum=reddedildi, kapanış tarihi=dolu
+✔ TC-09 FR-05 Müşteri teklifi reddeder, talep kapanır (55.969243ms)
+[TC-10] Gerçekleşen: HTTP 400, karar=bekliyor, durum=teklif_verildi
+✔ TC-10 FR-06 Teklif kabul edilmeden onarım başlatılamaz (45.581119ms)
+[TC-11] Gerçekleşen: kabul sonrası: karar=kabul, durum=teklif_verildi
+[TC-11] Gerçekleşen: son durum=tamamlandi, kapanış tarihi=dolu, geçmiş=acik &gt; atandi &gt; inceleniyor &gt; teklif_verildi &gt; onarimda &gt; tamamlandi
+✔ TC-11 FR-01..FR-08 Talebin açılıştan tamamlanmaya uçtan uca akışı (83.547447ms)
+[TC-12] Gerçekleşen: HTTP 200, kayıt=6, sıra=acik &gt; atandi &gt; inceleniyor &gt; teklif_verildi &gt; onarimda &gt; tamamlandi, sayfada sıralı=true
+✔ TC-12 FR-08 Talep 1 geçmişi kronolojik sırayla listelenir (53.68316ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2642.157843
+
+Çıkış kodu: 0</pre>
+<h3>Regresyon, modül sonrası (final/kanitlar/regresyon-sonra.log)</h3><pre>Zaman: 2026-12-29T10:08:16Z
+Komut: node --test --test-reporter=spec tests/mevcut.test.js
+Node: v22.24.0
+
+[TC-01] Gerçekleşen: HTTP 302, durum=acik, cihaz=Tablet Lenovo Tab M10, geçmiş kaydı=1
+✔ TC-01 FR-01 Müşteri servis talebi açar (1971.063607ms)
+[TC-02] Gerçekleşen: HTTP 400, talep sayısı 5 -&gt; 5
+✔ TC-02 FR-01 Boş arıza açıklaması reddedilir (37.056467ms)
+[TC-03] Gerçekleşen: HTTP 302, durum=atandi, teknisyen=10000000-0000-4000-8000-000000000005, geçmiş=acik -&gt; atandi
+✔ TC-03 FR-02 Görevli talebi teknisyene atar (45.308844ms)
+[TC-04] Gerçekleşen: HTTP 400, durum=acik, teknisyen=null, geçmiş kaydı=1
+✔ TC-04 FR-02 Teknisyen olmayan kullanıcıya atama reddedilir (45.154981ms)
+[TC-05] Gerçekleşen: HTTP 302, durum=inceleniyor, geçmiş=atandi -&gt; inceleniyor
+✔ TC-05 FR-03 Atanmış teknisyen incelemeyi başlatır (33.916962ms)
+[TC-06] Gerçekleşen: HTTP 400, durum=inceleniyor, teklif sayısı=0
+✔ TC-06 FR-03/FR-04 Atanmamış teknisyen teklif veremez (38.594573ms)
+[TC-07] Gerçekleşen: tutar 0: HTTP 400, durum=inceleniyor, teklif sayısı=0
+[TC-07] Gerçekleşen: tutar 0.01: HTTP 302, durum=teklif_verildi, kayıtlı tutar=0.01
+✔ TC-07 FR-04 Teklif tutarı 0 reddedilir, 0.01 kabul edilir (43.461468ms)
+[TC-08] Gerçekleşen: HTTP 400, durum=teklif_verildi, teklif sayısı=1, tutar=2750.00
+✔ TC-08 FR-04 Aynı talebe ikinci teklif reddedilir (40.520632ms)
+[TC-09] Gerçekleşen: HTTP 302, karar=ret, durum=reddedildi, kapanış tarihi=dolu
+✔ TC-09 FR-05 Müşteri teklifi reddeder, talep kapanır (38.038601ms)
+[TC-10] Gerçekleşen: HTTP 400, karar=bekliyor, durum=teklif_verildi
+✔ TC-10 FR-06 Teklif kabul edilmeden onarım başlatılamaz (34.731093ms)
+[TC-11] Gerçekleşen: kabul sonrası: karar=kabul, durum=teklif_verildi
+[TC-11] Gerçekleşen: son durum=tamamlandi, kapanış tarihi=dolu, geçmiş=acik &gt; atandi &gt; inceleniyor &gt; teklif_verildi &gt; onarimda &gt; tamamlandi
+✔ TC-11 FR-01..FR-08 Talebin açılıştan tamamlanmaya uçtan uca akışı (59.919728ms)
+[TC-12] Gerçekleşen: HTTP 200, kayıt=6, sıra=acik &gt; atandi &gt; inceleniyor &gt; teklif_verildi &gt; onarimda &gt; tamamlandi, sayfada sıralı=true
+✔ TC-12 FR-08 Talep 1 geçmişi kronolojik sırayla listelenir (38.256514ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2582.428187
+
+Çıkış kodu: 0</pre>
+<h3>Ekran görüntüleri</h3>
+<p>Ekran görüntüleri, aynı senaryoların tarayıcıda uygulanmasıyla alındı.</p>
+<figure><img src="kanitlar/TC-02.png"><figcaption>TC-02: Boş arıza açıklaması reddedildi (final/kanitlar/TC-02.png)</figcaption></figure>
+<figure><img src="kanitlar/TC-10.png"><figcaption>TC-10: Kabul öncesi onarım reddedildi (final/kanitlar/TC-10.png)</figcaption></figure>
+<figure><img src="kanitlar/TC-12.png"><figcaption>TC-12: Talep 1 durum geçmişi (final/kanitlar/TC-12.png)</figcaption></figure>
+<figure><img src="kanitlar/TC-13.png"><figcaption>TC-13: 2 açık talepte uyarı yok (final/kanitlar/TC-13.png)</figcaption></figure>
+<figure><img src="kanitlar/TC-14.png"><figcaption>TC-14: 3 açık talepte uyarı göründü (final/kanitlar/TC-14.png)</figcaption></figure>
+<figure><img src="kanitlar/TC-15.png"><figcaption>TC-15: Talep kapandıktan sonra uyarı kayboldu (final/kanitlar/TC-15.png)</figcaption></figure>
+
+<h2>8. Hata yönetimi ve yeniden test</h2>
+<p>Çalıştırılan 16 testin hiçbiri başarısız olmadı (16 PASS, 0 FAIL). Bu nedenle Jira'da hata kaydı açılmadı ve yeniden test gerekmedi. Kanıt: bölüm 7'deki üç test çıktısı.</p>
+<p>Statik incelemede görülen iki konu (S6 yorum tutarsızlığı, S7 kimlik doğrulama yokluğu) test başarısızlığı değildir ve açık risk olarak bırakılmıştır. Etkileri bölüm 4'te açıklanmıştır.</p>
+
+<h2>9. Sonuç</h2>
+<table><tr><th>Toplam</th><th>PASS</th><th>FAIL</th><th>BLOCKED</th></tr><tr><td>16</td><td>16</td><td>0</td><td>0</td></tr></table>
+<ul>
+<li><b>Karşılanan gereksinimler:</b> Çalıştırılan testlere göre FR-01 – FR-10 karşılandı. Regresyon kontrolünde mevcut işlevlerde bozulma görülmedi.</li>
+<li><b>Açık riskler:</b> Parolasız kullanıcı seçimi (S7) ve çok bağlantılı veritabanına geçişte eşzamanlılık riski (S6).</li>
+<li><b>Kapsam sınırları:</b> Testler beş kayıtlık demo verisiyle yapıldı. Metin alanlarının üst uzunluk sınırları, tutarın üst sınırı, 3'ten fazla açık talep, birden çok teknisyen için aynı anda uyarı, onarımın tamamlanmasıyla uyarının kalkması ve yanlış rolle yapılan istekler ayrıca test edilmedi. Performans, güvenlik ve farklı tarayıcı testleri yapılmadı. Otomatik testler arayüzü HTTP düzeyinde sınar; tarayıcıda yalnızca temel akış denendi.</li>
+</ul>
+<p>Bu sonuçlar yalnızca çalıştırılan senaryolar için geçerlidir ve sistemin tamamının hatasız olduğunu göstermez.</p>
+
+<h2>10. LLM kullanım özeti</h2>
+<ul>
+<li><b>Araç:</b> Grok Build (Auto yapay zekâ kodlama asistanı).</li>
+<li><b>Kullanıldığı işler:</b> Uygulama kodu, yeni modül, gereksinim ve test senaryosu taslakları, otomatik testlerin yazılması ve çalıştırılması, statik inceleme, Jira kayıtlarının oluşturulması, diyagram güncellemesi ve rapor taslağı.<!--LLMVIDEO--></li>
+<li><b>Doğrulama:</b> 16 otomatik test gerçek uygulama ve veritabanı üzerinde çalıştırıldı, gerçekleşen sonuçlar doğrudan test çıktısından alındı. Temel akış tarayıcıda denendi. Kod, gereksinimlerle karşılaştırılarak incelendi. Jira kayıtları oluşturulduktan sonra Jira'dan geri okundu.</li>
+</ul>
+</body></html>
