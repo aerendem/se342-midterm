@@ -1,4 +1,5 @@
 // Ekranların HTML çıktısı. Kullanıcıdan gelen her metin esc() ile güvenli hale getirilir.
+import { ESIK } from './uyari.js';
 
 export function esc(deger) {
   return String(deger ?? '')
@@ -18,6 +19,7 @@ const STIL = `
   .durum { background: #eef3ec; border: 1px solid #205c4b; border-radius: 4px; padding: 2px 6px; font-family: monospace; }
   .basari { background: #e3f4e6; padding: 10px; border-radius: 6px; }
   .hata { background: #fde4e4; padding: 10px; border-radius: 6px; }
+  .uyari { background: #fff3cd; border: 1px solid #e0a800; color: #664d03; padding: 10px; border-radius: 6px; }
   form.satir { display: inline-block; margin: 4px 8px 4px 0; }
   input, select, button, textarea { font-size: 14px; padding: 5px; margin: 2px 0; }
   button { cursor: pointer; }
@@ -97,8 +99,9 @@ const YENI_TALEP = `<form class="kutu" method="post" action="/talep">
   <button>Talep aç</button>
 </form>`;
 
-export function anaSayfa({ kullanici, kullanicilar, talepler, mesaj, hata }) {
+export function anaSayfa({ kullanici, kullanicilar, talepler, uyarilar = [], mesaj, hata }) {
   return sayfa(kullanici, kullanicilar, `
+    ${uyarilar.map((u) => `<p class="uyari">Uyarı: ${esc(u.ad_soyad)} üzerinde ${u.acik_talep} açık talep var (eşik: ${ESIK}).</p>`).join('')}
     ${mesaj ? `<p class="basari">${esc(mesaj)}</p>` : ''}
     ${hata ? `<p class="hata">Hata: ${esc(hata)}</p>` : ''}
     ${kullanici.rol === 'musteri' ? YENI_TALEP : ''}

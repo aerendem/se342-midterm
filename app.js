@@ -2,6 +2,7 @@
 import express from 'express';
 import * as servis from './servis.js';
 import { anaSayfa, gecmisSayfasi } from './sayfalar.js';
+import { uyarilariGetir } from './uyari.js';
 
 // Veritabanı kısıt hatalarını anlaşılır mesajlara çevirir.
 const KISIT_MESAJLARI = {
@@ -31,7 +32,8 @@ export function uygulamaOlustur(db) {
 
   async function anaSayfaGoster(req, res, { mesaj, hata } = {}) {
     const talepler = await servis.talepleriGetir(db, req.kullanici);
-    res.send(anaSayfa({ kullanici: req.kullanici, kullanicilar: req.kullanicilar, talepler, mesaj, hata }));
+    const uyarilar = await uyarilariGetir(db, req.kullanici);
+    res.send(anaSayfa({ kullanici: req.kullanici, kullanicilar: req.kullanicilar, talepler, uyarilar, mesaj, hata }));
   }
 
   // İşlemi çalıştırır; başarılıysa listeye döner, hatalıysa 400 ve hata mesajı gösterir.

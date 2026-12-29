@@ -6,7 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "reset": "node server.js --reset",
-    "test": "node --test --test-reporter=spec tests/mevcut.test.js"
+    "test": "node --test --test-reporter=spec tests/mevcut.test.js tests/uyari.test.js"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.4",
