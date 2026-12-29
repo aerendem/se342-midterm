@@ -1,0 +1,40 @@
+Zaman: 2026-12-29T10:16:21Z
+Komut: node --test --test-reporter=spec tests/mevcut.test.js
+Node: v22.24.0
+
+[TC-01] Gerçekleşen: HTTP 302, durum=acik, cihaz=Tablet Lenovo Tab M10, geçmiş kaydı=1
+✔ TC-01 FR-01 Müşteri servis talebi açar (1677.468104ms)
+[TC-02] Gerçekleşen: HTTP 400, talep sayısı 5 -> 5
+✔ TC-02 FR-01 Boş arıza açıklaması reddedilir (40.776346ms)
+[TC-03] Gerçekleşen: HTTP 302, durum=atandi, teknisyen=10000000-0000-4000-8000-000000000005, geçmiş=acik -> atandi
+✔ TC-03 FR-02 Görevli talebi teknisyene atar (47.670847ms)
+[TC-04] Gerçekleşen: HTTP 400, durum=acik, teknisyen=null, geçmiş kaydı=1
+✔ TC-04 FR-02 Teknisyen olmayan kullanıcıya atama reddedilir (46.109529ms)
+[TC-05] Gerçekleşen: HTTP 302, durum=inceleniyor, geçmiş=atandi -> inceleniyor
+✔ TC-05 FR-03 Atanmış teknisyen incelemeyi başlatır (32.743378ms)
+[TC-06] Gerçekleşen: HTTP 400, durum=inceleniyor, teklif sayısı=0
+✔ TC-06 FR-03/FR-04 Atanmamış teknisyen teklif veremez (53.663447ms)
+[TC-07] Gerçekleşen: tutar 0: HTTP 400, durum=inceleniyor, teklif sayısı=0
+[TC-07] Gerçekleşen: tutar 0.01: HTTP 302, durum=teklif_verildi, kayıtlı tutar=0.01
+✔ TC-07 FR-04 Teklif tutarı 0 reddedilir, 0.01 kabul edilir (42.631047ms)
+[TC-08] Gerçekleşen: HTTP 400, durum=teklif_verildi, teklif sayısı=1, tutar=2750.00
+✔ TC-08 FR-04 Aynı talebe ikinci teklif reddedilir (40.139425ms)
+[TC-09] Gerçekleşen: HTTP 302, karar=ret, durum=reddedildi, kapanış tarihi=dolu
+✔ TC-09 FR-05 Müşteri teklifi reddeder, talep kapanır (37.250157ms)
+[TC-10] Gerçekleşen: HTTP 400, karar=bekliyor, durum=teklif_verildi
+✔ TC-10 FR-06 Teklif kabul edilmeden onarım başlatılamaz (33.728522ms)
+[TC-11] Gerçekleşen: kabul sonrası: karar=kabul, durum=teklif_verildi
+[TC-11] Gerçekleşen: son durum=tamamlandi, kapanış tarihi=dolu, geçmiş=acik > atandi > inceleniyor > teklif_verildi > onarimda > tamamlandi
+✔ TC-11 FR-01..FR-08 Talebin açılıştan tamamlanmaya uçtan uca akışı (57.432068ms)
+[TC-12] Gerçekleşen: HTTP 200, kayıt=6, sıra=acik > atandi > inceleniyor > teklif_verildi > onarimda > tamamlandi, sayfada sıralı=true
+✔ TC-12 FR-08 Talep 1 geçmişi kronolojik sırayla listelenir (32.145509ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2294.890823
+
+Çıkış kodu: 0

@@ -1,40 +1,59 @@
-# SE342 Vize Projesi: Teknik Servis ve Tamir Takip Sistemi
+# SE342 Final Projesi: Teknik Servis ve Tamir Takip Sistemi
 
-[**Jira’da teslimi aç (TSERV-27)**](https://aed-proje.atlassian.net/browse/TSERV-27) · [28 kaydı listele](https://aed-proje.atlassian.net/issues/?jql=project%20%3D%20TSERV%20ORDER%20BY%20key%20ASC)
+Ali Eren Demireller (210706902)
 
-## Ekip
+Müşteri arızalı cihazı için talep açar, servis görevlisi teknisyen atar, teknisyen inceler ve teklif verir. Müşteri kabul ederse onarım yapılır. Finalde eklenen modül, bir teknisyenin 3 veya daha fazla açık talebi olduğunda uyarı gösterir.
 
-- Ali Eren Demireller (210706902): bireysel teslim. Gereksinimler, Jira planı, UML, ERD, SQL, statik inceleme ve sunum.
+## Çalıştırma
 
-## Jira
-
-- Proje: https://aed-proje.atlassian.net/browse/TSERV (id TSERV).
-- Bütün kayıtlar (filtre görünümü): https://aed-proje.atlassian.net/issues/?filter=10034
-- Yapı: 6 Epic, 6 Story, 16 Task. 28 kaydın hepsinde sorumlu (Jira'da "Eren"), öncelik ve son tarih var; FR/NFR kimlikleri 24 kayıtta hem etiket hem açıklama olarak yazılı (kapsam, statik yöntem, sunum ve teslim görevleri belirli bir gereksinime bağlı değildir).
-- Story point: task'lara 1, 2, 3 veya 5 verildi; her story'nin puanı bağlı task'larının toplamıdır. Task puanları toplamı 41'dir (story puanları toplamı da 41). Aynı değerler Jira'daki iki alanda da yazılıdır: "Story point estimate" ve "Story Points".
-
-## Veritabanı
-
-- Motor: PostgreSQL 16.
-- Çalıştırma sırası (boş veritabanında):
+Gereken tek şey **Node.js 20 veya üstü**. Veritabanı ayrıca kurulmaz; PGlite (gömülü PostgreSQL) kullanılır.
 
 ```sh
-psql -d <veritabani> -v ON_ERROR_STOP=1 -f schema.sql
-psql -d <veritabani> -v ON_ERROR_STOP=1 -f seed.sql
-psql -d <veritabani> -v ON_ERROR_STOP=1 -f queries.sql
-psql -d <veritabani> -f negatif-denemeler.sql   # isteğe bağlı: 4 geçersiz işlem hata vermeli
+npm install
+npm start
 ```
 
-- Açık talep durumları: `acik`, `atandi`, `inceleniyor`, `teklif_verildi`, `onarimda`. Kapalı durumlar: `reddedildi`, `tamamlandi`.
-- `seed.sql` durum geçişlerini gerçek akış sırasıyla yazar; `durum_gecmisleri` kayıtları tetikleyici ile oluşur, değişikliği yapan kişi `SET app.kullanici_id` ile iletilir.
-- Durum geçmişi iki kişilik ekipler için zorunludur; bu teslimde ek olarak yapıldı (ERD, SQL ve `queries.sql` içindeki ek sorgu).
+Tarayıcıda http://localhost:3000 adresini açın. Sağ üstteki listeden kullanıcı değiştirin. Parola yoktur.
+
+- Veriler `veri/` klasöründe saklanır. İlk açılışta `schema.sql` ve `seed.sql` otomatik yüklenir.
+- Demo verisine dönmek için uygulamayı durdurup `npm run reset` çalıştırın.
+- 3000 portu doluysa: `PORT=3001 npm start`
+
+## Testler
+
+```sh
+npm test
+```
+
+Testler kendi bellek içi veritabanını kullanır, uygulamanın verisine dokunmaz.
+
+## Hızlı deneme
+
+1. Mehmet Demir olarak yeni talep açın.
+2. Zeynep Kaya olarak talebi Ali Vural'a atayın. Ali'nin açık talebi 3 olur ve uyarı görünür.
+3. Ali Vural olarak incelemeyi başlatın ve teklif verin.
+4. Mehmet Demir olarak teklifi kabul edin (reddederseniz uyarı kaybolur).
+5. Ali Vural olarak onarımı başlatıp tamamlayın.
+6. "Durum geçmişi" bağlantısıyla adımları görün.
 
 ## Dosyalar
 
-- `gereksinimler.md`: 8 işlevsel, 3 işlevsel olmayan gereksinim, kapsam ve varsayımlar.
-- `diagrams/`: Use Case, Sequence, ER ve durum (state machine) diyagramları (SVG ve PNG).
-- `schema.sql`, `seed.sql`, `queries.sql`: veritabanı dosyaları.
-- `sorgu-ciktilari.txt`: iki zorunlu sorgunun ve durum geçmişi sorgusunun çıktısı.
-- `negatif-denemeler.sql`, `negatif-ciktilari.txt`: NFR-01 doğrulaması.
-- `statik-inceleme.md`: dört yöntem, uygulanan inceleme, iki bulgu, LLM kullanım kaydı.
-- `sunum.pptx`: 5 slayt, konuşmacı notlarıyla.
+| Dosya | Görevi |
+| --- | --- |
+| `server.js` | Uygulamayı başlatır |
+| `db.js` | Veritabanını açar, transaction yönetir |
+| `servis.js` | FR-01 – FR-08 iş kuralları |
+| `uyari.js` | Yeni modül: FR-09, FR-10 |
+| `app.js` | Web adresleri |
+| `sayfalar.js` | HTML ekranlar |
+| `schema.sql`, `seed.sql` | Veritabanı şeması ve demo verisi (vizedekiyle aynı) |
+| `tests/` | Otomatik testler |
+| `final/yeni-gereksinimler.md` | Yeni gereksinimler ve kabul kriterleri |
+| `final/test-tasarimi.md` | Test senaryoları |
+| `final/kanitlar/` | Test çıktıları, ekran görüntüleri, Jira dökümü |
+| `final/rapor.html`, `final/final-raporu.pdf` | Final raporu |
+| `diagrams/use-case-final.png` | Güncellenmiş use case diyagramı |
+
+Jira: [TSERV-29](https://aed-proje.atlassian.net/browse/TSERV-29) · [Final kayıtları](https://aed-proje.atlassian.net/issues/?jql=project%20%3D%20TSERV%20AND%20labels%20%3D%20final)
+
+Vize belgeleri ve PostgreSQL 16 kurulum adımları için: [README-vize.md](README-vize.md)
