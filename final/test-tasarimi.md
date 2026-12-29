@@ -238,3 +238,27 @@ Bir teknisyenin açık talep sayısı 3'e ulaşınca veya 3'ü geçince ana sayf
   4. Can Öztürk olarak ana sayfayı aç.
   5. Ayşe Yılmaz (müşteri) olarak ana sayfayı aç.
 - **Beklenen sonuç:** Ali Vural kendi uyarısını görür: `Uyarı: Ali Vural üzerinde 3 açık talep var (eşik: 3).` Can Öztürk ve Ayşe Yılmaz hiçbir uyarı görmez.
+
+### TC-17: Eşiğin üstünde uyarı güncel sayıyı gösterir
+
+- **Test ID:** TC-17
+- **Gereksinim ID:** FR-09
+- **Tür:** Normal
+- **Ön koşullar:** Veritabanı seed verisiyle hazır. Ali Vural'ın 2 açık talebi var.
+- **Test verisi:** Mehmet Demir iki yeni talep açar; Zeynep Kaya ikisini de Ali Vural'a atar.
+- **Adımlar:**
+  1. İki yeni talep aç ve ikisini de Ali Vural'a ata.
+  2. Zeynep Kaya olarak ana sayfayı aç.
+- **Beklenen sonuç:** `Uyarı: Ali Vural üzerinde 4 açık talep var (eşik: 3).` uyarısı görünür.
+
+### TC-18: Görevli birden çok teknisyenin uyarısını birlikte görür
+
+- **Test ID:** TC-18
+- **Gereksinim ID:** FR-10
+- **Tür:** Normal
+- **Ön koşullar:** Veritabanı seed verisiyle hazır. Ali Vural'ın 2, Can Öztürk'ün 1 açık talebi var.
+- **Test verisi:** Mehmet Demir üç yeni talep açar; Zeynep Kaya birini Ali Vural'a, ikisini Can Öztürk'e atar.
+- **Adımlar:**
+  1. Ali Vural'a bir, Can Öztürk'e iki yeni talep ata.
+  2. Zeynep Kaya olarak ana sayfayı aç.
+- **Beklenen sonuç:** Ali Vural ve Can Öztürk için 3 açık talep gösteren iki uyarı birlikte görünür.
